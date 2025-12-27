@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script>
+        function f1(event) {
+
+            var x = document.forms["form1"]["n"].value;
+            var y = document.getElementById("i1");
+
+            if (x == "") {
+                alert("Name must be filled out");
+                return false;
+            }
+
+            if (!y.checkValidity()) {
+                document.getElementById("i2").innerHTML = y.validationMessage;
+                return false;
+            }
+            else {
+                document.getElementById("i2").innerHTML = "Login successful!";
+                alert("Login successful!");
+                return true;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <form name="form1" onsubmit="return f1(event)">
+        Name : <input type="text" name="n"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <p>Enter a number and click OK</p>
+    <input id="i1" type="number" min="18" max="900000000000000000000000000000000000000000000000000000000000000000000000000" required>
+    <button onclick="f1()">OK</button>
+    <p id="i2"></p>
+</body>
+
+</html>
